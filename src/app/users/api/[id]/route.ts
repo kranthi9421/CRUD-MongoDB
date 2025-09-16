@@ -26,7 +26,7 @@ export async function PUT(
     const { id } = params;
     const body = await req.json();
 
-    const updatedUser = await User.findByIdAndUpdate(id, body, { new: true });
+    const updatedUser = await User.findByIdAndUpdate(id, body, { new: true,overwrite: true});
     if (!updatedUser) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
